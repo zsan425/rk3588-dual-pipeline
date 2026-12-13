@@ -1,0 +1,15 @@
+build/
+build-*/
+*.o
+*.a
+*.so
+*.h264
+*.yuv
+*.nv12
+*.rgb
+*.jpg
+*.csv
+*.log
+third_party/
+.vscode/
+.DS_Store
