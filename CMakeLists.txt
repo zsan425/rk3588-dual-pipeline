@@ -55,12 +55,38 @@ target_link_libraries(rk_codec
 )
 target_compile_options(rk_codec PRIVATE -Wall -Wextra -Werror)
 
+add_library(rk_core STATIC
+    src/core/frame_pool.cpp
+)
+target_include_directories(rk_core
+    PUBLIC
+        "${CMAKE_SOURCE_DIR}/src"
+        "${MPP_INCLUDE_DIR}"
+        "${MPP_INCLUDE_DIR}/rockchip"
+)
+target_link_libraries(rk_core
+    PUBLIC
+        "${MPP_LIBRARY}"
+        pthread
+)
+target_compile_options(rk_core PRIVATE -Wall -Wextra -Werror)
+
 add_executable(mpp_enc_smoke
     src/day1_mpp_enc_smoke.cpp
 )
 target_link_libraries(mpp_enc_smoke PRIVATE rk_codec)
 target_compile_options(mpp_enc_smoke PRIVATE -Wall -Wextra -Werror)
 set_target_properties(mpp_enc_smoke PROPERTIES
+    BUILD_RPATH "${MPP_LIB_DIR}"
+    INSTALL_RPATH "${MPP_LIB_DIR}"
+)
+
+add_executable(day2_dual_bench
+    src/day2_dual_branch_bench.cpp
+)
+target_link_libraries(day2_dual_bench PRIVATE rk_core rk_codec)
+target_compile_options(day2_dual_bench PRIVATE -Wall -Wextra -Werror)
+set_target_properties(day2_dual_bench PROPERTIES
     BUILD_RPATH "${MPP_LIB_DIR}"
     INSTALL_RPATH "${MPP_LIB_DIR}"
 )
